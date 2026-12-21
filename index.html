@@ -3,20 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>伯爹助手 (BodieKit) · 隐私政策、使用条款与在线反馈 | Privacy, Terms & Support</title>
+  <title>伯爹助手 (BodieKit) · 22合1本地离线办公与PDF合同工作站 | Official Site & Support</title>
+  <meta name="description" content="BodieKit (伯爹助手) — 22-in-1 on-device iOS document scanner, 12-in-1 vector PDF studio, cross-page seal, contract diff guard, pocket Excel & live 18-currency forex. Zero ads, 100% private." />
   <style>
-    :root { --bg: #f4f7fc; --card: #ffffff; --primary: #1d63ed; --primary-hover: #1550c8; --text: #132238; --muted: #566a85; --border: #dce8fa; --input-bg: #f8faff; --ok-bg: #ecfdf5; --ok-text: #065f46; --err-bg: #fef2f2; --err-text: #991b1b; }
+    :root {
+      --bg: #f3f7fd;
+      --card: #ffffff;
+      --primary: #1762eb;
+      --primary-hover: #104ec4;
+      --accent: #ffe680;
+      --text: #122136;
+      --muted: #536782;
+      --border: #dbe7f9;
+      --input-bg: #f8faff;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    header { background: linear-gradient(135deg, #165eea, #359bff); color: #fff; padding: 38px 20px 44px; text-align: center; }
-    header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.3px; }
-    header p { margin: 0; opacity: 0.93; font-size: 14px; }
-    main { max-width: 820px; margin: -22px auto 48px; padding: 0 16px; }
-    section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(22,68,136,0.06); }
-    h2 { margin-top: 0; font-size: 19px; color: var(--primary); }
-    h3 { font-size: 15px; margin: 16px 0 6px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: rgba(18, 86, 222, 0.88);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.92);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #fff; text-decoration: underline; }
+    .lang-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.28); }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 50% 0%, #3a94ff 0%, #165eea 58%, #0f47bd 100%);
+      color: #fff;
+      padding: 48px 20px 64px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(6, 26, 74, 0.36);
+      border: 2px solid rgba(255,255,255,0.35);
+      margin-bottom: 16px;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4.5vw, 40px);
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p.lead {
+      margin: 0 auto 24px;
+      max-width: 680px;
+      color: rgba(255,255,255,0.93);
+      font-size: 15.5px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b1320;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15.5px;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 10px 24px rgba(8, 22, 58, 0.32);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .store-btn:hover { transform: translateY(-1px); background: #000; }
+    .sec-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .sec-btn:hover { background: rgba(255,255,255,0.25); }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    main { max-width: 980px; margin: -30px auto 56px; padding: 0 16px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(20, 62, 130, 0.06);
+    }
+    @media (max-width: 600px) {
+      section { padding: 18px 16px; }
+      .nav-links .hide-sm { display: none; }
+    }
+    h2 { margin-top: 0; font-size: 20px; color: var(--primary); letter-spacing: -0.2px; }
+    h3 { font-size: 15.5px; margin: 14px 0 6px; color: var(--text); }
     p, li { font-size: 14px; color: var(--muted); }
     ul { padding-left: 20px; margin: 6px 0; }
+
+    /* Poster Showcase Strip */
+    .poster-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(175px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scroll-snap-type: x mandatory;
+    }
+    .poster-strip img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(17, 45, 95, 0.10);
+      scroll-snap-align: start;
+      display: block;
+    }
+
+    /* Feature Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 820px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 16px;
+    }
+    .feat-card h3 { margin: 0 0 6px; font-size: 15px; }
+    .feat-card p { margin: 0; font-size: 13.3px; line-height: 1.55; }
+
+    /* Feedback Form */
     .fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     @media (max-width: 600px) { .fb-grid { grid-template-columns: 1fr; } }
     .fb-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -38,15 +253,131 @@
     .fb-status.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #a7f3d0; }
     .fb-status.err { display: block; background: var(--err-bg); color: var(--err-text); border: 1px solid #fecaca; }
     .alt-mail { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--muted); }
-    footer { text-align: center; font-size: 12.5px; color: var(--muted); padding-bottom: 32px; }
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); padding-bottom: 36px; }
+
+    body.lang-en .i18n-zh { display: none !important; }
+    body.lang-zh .i18n-en { display: none !important; }
   </style>
 </head>
-<body>
-  <header>
-    <h1>伯爹助手 · BodieKit</h1>
-    <p>在线反馈 · 技术支持 · 隐私政策 · 使用条款 | Online Feedback · Support · Privacy · Terms</p>
+<body class="lang-zh">
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="BodieKit Icon" />
+        <span class="i18n-zh">伯爹助手 · BodieKit</span>
+        <span class="i18n-en">BodieKit Studio</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features"><span class="i18n-zh">核心功能</span><span class="i18n-en">Features</span></a>
+        <a href="#support"><span class="i18n-zh">在线反馈</span><span class="i18n-en">Support</span></a>
+        <a class="hide-sm i18n-zh" href="#privacy-zh">隐私与条款</a>
+        <a class="hide-sm i18n-en" href="#privacy-en">Privacy &amp; Terms</a>
+        <button type="button" id="lang-toggle-btn" class="lang-btn">EN / 中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img class="hero-icon" src="assets/icon.png" alt="BodieKit App Icon" />
+      <div>
+        <span class="hero-pill i18n-zh">✨ 零广告 · 免订阅 · 100% 手机芯片离线处理</span>
+        <span class="hero-pill i18n-en">✨ Zero Ads · No Subscriptions · 100% On-Device Privacy</span>
+      </div>
+      <h1 class="i18n-zh">22 合 1 随身办公与合同百宝箱<br /><span>私密文件绝不上传云端</span></h1>
+      <h1 class="i18n-en">22-in-1 Pocket Office &amp; PDF Studio<br /><span>100% Private On Your iPhone &amp; iPad</span></h1>
+
+      <p class="lead i18n-zh">集高清文档扫描、12 合 1 矢量 PDF 签章与多页骑缝章、合同防偷改照妖镜、PDF 转真可编辑 Word、Excel 随身大字卡片与拆工资条、AI 证件照冲印排版及 18 国实时汇率于一体。</p>
+      <p class="lead i18n-en">HD Doc Scanner, 12-in-1 Vector PDF Sign &amp; Cross-Page Seal, Contract Diff Guard, PDF to Editable Word, Pocket Excel Touch Cards &amp; Pay Slip Splitter, 300 DPI ID Photos, and Live 18-Currency Forex.</p>
+
+      <div class="cta-row">
+        <a class="store-btn" href="https://apps.apple.com/app/id6849490457" target="_blank" rel="noopener">
+          <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M16.52 12.66c-.03-2.75 2.25-4.08 2.35-4.15-1.28-1.88-3.28-2.14-3.99-2.17-1.69-.17-3.32 1.01-4.18 1.01-.87 0-2.2-.99-3.62-.96-1.86.03-3.58 1.09-4.53 2.76-1.94 3.36-.5 8.33 1.38 11.06.92 1.33 2.02 2.83 3.46 2.77 1.39-.06 1.92-.9 3.6-.9 1.68 0 2.16.9 3.62.87 1.5-.02 2.45-1.36 3.36-2.7 1.06-1.55 1.5-3.05 1.52-3.13-.03-.02-2.94-1.13-2.97-4.46zM13.76 4.52c.77-.93 1.29-2.23 1.15-3.52-1.11.05-2.46.74-3.25 1.67-.7.81-1.32 2.13-1.16 3.39 1.24.1 2.5-.62 3.26-1.54z"/></svg>
+          <span class="i18n-zh">前往 App Store 免费下载</span>
+          <span class="i18n-en">Download on the App Store</span>
+        </a>
+        <a class="sec-btn" href="#support">
+          <span class="i18n-zh">💬 在线反馈与支持</span>
+          <span class="i18n-en">💬 Online Feedback</span>
+        </a>
+      </div>
+
+      <div class="trust-strip i18n-zh">
+        <span>📱 支持 iPhone 与 iPad</span>
+        <span>🎨 6 套 120Hz 高定主题全部免费</span>
+        <span>💎 可选 $5.99 一次买断永久解锁</span>
+      </div>
+      <div class="trust-strip i18n-en">
+        <span>📱 Universal for iPhone &amp; iPad</span>
+        <span>🎨 All 6 120Hz Designer Themes Free</span>
+        <span>💎 Optional $5.99 One-Time Lifetime Pro</span>
+      </div>
+    </div>
   </header>
+
   <main>
+    <section id="showcase">
+      <h2 class="i18n-zh">实机界面一览 · 专为 120Hz 丝滑手感打造</h2>
+      <h2 class="i18n-en">Crafted for 120Hz Smoothness &amp; Clarity</h2>
+      <div class="poster-strip i18n-zh">
+        <img src="assets/zh_01.jpg" alt="22合1随身办公百宝箱" loading="lazy" />
+        <img src="assets/zh_02.jpg" alt="PDF签字盖骑缝章与合同防偷改" loading="lazy" />
+        <img src="assets/zh_03.jpg" alt="Excel随身大字核对与拆工资条" loading="lazy" />
+        <img src="assets/zh_04.jpg" alt="全球18国实时汇率与随身管家" loading="lazy" />
+        <img src="assets/zh_05.jpg" alt="6套高定UI皮肤全部免费开放" loading="lazy" />
+      </div>
+      <div class="poster-strip i18n-en">
+        <img src="assets/en_01.jpg" alt="22-in-1 Pocket Office Studio" loading="lazy" />
+        <img src="assets/en_02.jpg" alt="Vector PDF Sign & Contract Diff" loading="lazy" />
+        <img src="assets/en_03.jpg" alt="Pocket Excel Touch Cards" loading="lazy" />
+        <img src="assets/en_04.jpg" alt="Live 18-Currency Forex Keypad" loading="lazy" />
+        <img src="assets/en_05.jpg" alt="6 Handcrafted UI Themes" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="i18n-zh">六大核心办公与生活王牌</h2>
+      <h2 class="i18n-en">Six Core On-Device Powerhouses</h2>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <h3 class="i18n-zh">✍️ 多页骑缝章与真笔红章抠图</h3>
+          <h3 class="i18n-en">✍️ Cross-Page Seal &amp; Stamp Cutout</h3>
+          <p class="i18n-zh">手机拍白纸签名或盖在黑字上的红章，秒滤灰影与黑字抠出透明底印章；支持多页合同 1/N 等分边缘矢量骑缝章。</p>
+          <p class="i18n-en">Strip paper shadows &amp; dark text from photographed stamps in 1 tap, and apply 1/N vector perforation seals across multi-page contracts.</p>
+        </div>
+        <div class="feat-card">
+          <h3 class="i18n-zh">🛡️ 合同防偷改照妖镜</h3>
+          <h3 class="i18n-en">🛡️ Contract Anti-Tamper Diff</h3>
+          <p class="i18n-zh">支持我方 Word 原稿跨格式比对对方发回的 PDF 或拍照扫描件，分条款逐字揪出金额、比例与日期暗改。</p>
+          <p class="i18n-en">Compare your Word/PDF draft against returned signed PDFs or scans word-by-word to catch altered numbers or clauses instantly.</p>
+        </div>
+        <div class="feat-card">
+          <h3 class="i18n-zh">📄 PDF ⇄ Word / 一页宽 Excel</h3>
+          <h3 class="i18n-en">📄 PDF to Word &amp; 1-Page Excel PDF</h3>
+          <p class="i18n-zh">本地空间坐标精准将 PDF 还原为可编辑 Word (.docx) 真表格；独创宽表智能缩放到一页宽防劈列导出 PDF。</p>
+          <p class="i18n-en">Reconstruct editable Word (.docx) tables offline, or convert wide spreadsheets into crisp Fit-to-1-Page-Wide vector PDFs.</p>
+        </div>
+        <div class="feat-card">
+          <h3 class="i18n-zh">📊 Excel 随身魔方与拆工资条</h3>
+          <h3 class="i18n-en">📊 Pocket Excel &amp; Pay Slip Splitter</h3>
+          <p class="i18n-zh">支持斜拍纸表转真 .xlsx 或直开微信表格；手机大字卡片秒搜打钩核对，按行一键拆出私密工资条一对一发送。</p>
+          <p class="i18n-en">Turn paper tables into .xlsx, verify wide rows as big-font touch cards, and split private 1-on-1 pay/statement cards.</p>
+        </div>
+        <div class="feat-card">
+          <h3 class="i18n-zh">🪪 300DPI 证件照与省纸合拼</h3>
+          <h3 class="i18n-en">🪪 300 DPI ID Photo &amp; Receipt Grid</h3>
+          <p class="i18n-zh">本地发丝级人像换底与 6 寸相纸排版、1:1 真卡原大身份证复印件、电子发票 2/4 合 1 矢量隔空打印。</p>
+          <p class="i18n-en">On-device portrait cutout with 4×6" (4R) print sheets, true 1:1 millimeter ID copies, and 2/4-in-1 vector AirPrint grids.</p>
+        </div>
+        <div class="feat-card">
+          <h3 class="i18n-zh">🌍 10 语种录音转写与 18 国汇率</h3>
+          <h3 class="i18n-en">🌍 10-Lang Voice Notes &amp; 18-FX</h3>
+          <p class="i18n-zh">长录音无缝分段转文字（点句子即跳回该秒原声核对），配合含算式键盘的 18 国实时汇率看板与 Face ID 加密备忘夹。</p>
+          <p class="i18n-en">Continuous timestamped transcription with tap-to-replay audio, discount-math live forex keypad, and Face ID AES-256 Quick Vault.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="support">
       <h2>在线反馈与技术支持 · Quick Feedback &amp; Support</h2>
       <p>无需打开邮箱客户端，直接在下方填写遇到的 Bug、改进建议或内购恢复咨询，一键即可直达开发团队工单池（支持中/英文）：<br />
@@ -106,7 +437,7 @@
     <section id="privacy-zh">
       <h2>隐私政策（中文）</h2>
       <h3>1. 核心文档本地离线处理与零上传原则</h3>
-      <p>伯爹助手（BodieKit）的文档扫描、AI 证件照抠图、PDF 合并拆分/手写签名/骑缝章/合同防改比对/转 Word、电子发票合拼、图片压缩打码、Excel 表格识别与工资条拆分及签名红章抠图均 100% 在您的 iPhone / iPad 本地芯片完成，不设任何文档存储服务器，绝不上传您的扫描件、照片、合同或个人文件。</p>
+      <p>伯爹助手（BodieKit）的文档扫描、智能证件照抠图、PDF 合并拆分/手写签名/骑缝章/合同防改比对/转 Word、电子发票合拼、图片压缩打码、Excel 表格识别与工资条拆分及签名红章抠图均 100% 在您的 iPhone / iPad 本地芯片完成，不设任何文档存储服务器，绝不上传您的扫描件、照片、合同或个人文件。</p>
       <h3>2. 按需联网功能说明</h3>
       <ul>
         <li><strong>全球实时汇率：</strong>仅匿名获取公开外汇基准参考汇率（open.er-api.com 与欧洲央行 Frankfurter 公开接口），不上传任何设备标识或个人数据。</li>
@@ -129,7 +460,7 @@
     <section id="privacy-en">
       <h2>Privacy Policy &amp; Terms of Use (English)</h2>
       <h3>1. On-Device Processing &amp; Zero Document Uploads</h3>
-      <p>BodieKit performs Document Scanning, AI ID Photo Cutout, PDF Sign/Cross-Seal/Contract Diff/PDF-to-Word, Invoice Grids, Image Compression/Redaction, Pocket Excel OCR/Pay Slips, and Signature/Seal Extraction 100% locally on your iOS device. We never upload your documents, contracts, photos, or personal files.</p>
+      <p>BodieKit performs Document Scanning, Portrait ID Photo Cutout, PDF Sign/Cross-Seal/Contract Diff/PDF-to-Word, Invoice Grids, Image Compression/Redaction, Pocket Excel OCR/Pay Slips, and Signature/Seal Extraction 100% locally on your iOS device. We never upload your documents, contracts, photos, or personal files.</p>
       <h3>2. Optional Network Features</h3>
       <ul>
         <li><strong>Live Currency Rates:</strong> Requests anonymous public reference exchange rates (open.er-api.com &amp; ECB Frankfurter) without personal or device identifiers.</li>
@@ -140,10 +471,29 @@
       <p>BodieKit Lifetime Pro (<code>com.bodie.kit.pro</code>) is a one-time non-consumable purchase (not a subscription), bound strictly to a single personal Apple ID (Family Sharing not enabled). Restore anytime on devices signed into the same Apple ID via <em>Restore Purchases</em>.</p>
     </section>
   </main>
-  <footer>Effective Date: 2026-12-21 · © 2026 BodieKit</footer>
+
+  <footer>Effective Date: 2026-12-21 · © 2026 Junyi Cai · BodieKit</footer>
 
   <script>
     (function () {
+      function setLang(lang) {
+        document.body.className = (lang === 'en') ? 'lang-en' : 'lang-zh';
+        document.documentElement.lang = (lang === 'en') ? 'en' : 'zh-CN';
+      }
+      var hash = (window.location.hash || '').toLowerCase();
+      var navLang = (navigator.language || '').toLowerCase();
+      if (hash === '#privacy-en' || (navLang && navLang.indexOf('zh') !== 0)) {
+        setLang('en');
+      } else {
+        setLang('zh');
+      }
+      var toggleBtn = document.getElementById('lang-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          setLang(document.body.className === 'lang-en' ? 'zh' : 'en');
+        });
+      }
+
       var form = document.getElementById('bodie-feedback-form');
       var btn = document.getElementById('fb-submit-btn');
       var box = document.getElementById('fb-status-box');
@@ -191,10 +541,6 @@
           if (data && (data.success === 'true' || data.success === true)) {
             box.className = 'fb-status ok';
             box.textContent = '✅ 提交成功！感谢您的反馈，我们会尽快核查处理。 / Thank you! Your feedback has been received.';
-            form.reset();
-          } else if (data && data.message && String(data.message).toLowerCase().indexOf('activation') !== -1) {
-            box.className = 'fb-status ok';
-            box.textContent = '✅ 已提交，通道首次激活邮件已发送！ / Submitted (activation email sent).';
             form.reset();
           } else {
             throw new Error((data && data.message) || 'Submit error');
