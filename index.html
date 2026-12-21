@@ -164,7 +164,7 @@
         btn.disabled = true;
         btn.textContent = '正在提交... / Sending...';
         box.className = 'fb-status';
-        box.style.display = 'none';
+        box.removeAttribute('style');
 
         var payload = {
           _subject: '[BodieKit Feedback] ' + cat + ' | ' + mod,
@@ -179,7 +179,7 @@
         };
         if (email) { payload._replyto = email; }
 
-        fetch('https://formsubmit.co/ajax/oklang6699@gmail.com', {
+        fetch('https://formsubmit.co/ajax/5f062ab96219716f17568a87716e1246', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
@@ -191,6 +191,10 @@
           if (data && (data.success === 'true' || data.success === true)) {
             box.className = 'fb-status ok';
             box.textContent = '✅ 提交成功！感谢您的反馈，我们会尽快核查处理。 / Thank you! Your feedback has been received.';
+            form.reset();
+          } else if (data && data.message && String(data.message).toLowerCase().indexOf('activation') !== -1) {
+            box.className = 'fb-status ok';
+            box.textContent = '✅ 已提交，通道首次激活邮件已发送！ / Submitted (activation email sent).';
             form.reset();
           } else {
             throw new Error((data && data.message) || 'Submit error');
