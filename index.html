@@ -3,33 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>伯爹助手 (BodieKit) · 隐私政策、使用条款与技术支持 | Privacy, Terms & Support</title>
+  <title>伯爹助手 (BodieKit) · 隐私政策、使用条款与在线反馈 | Privacy, Terms & Support</title>
   <style>
-    :root { --bg: #f4f7fc; --card: #ffffff; --primary: #1d63ed; --text: #132238; --muted: #566a85; --border: #dce8fa; }
+    :root { --bg: #f4f7fc; --card: #ffffff; --primary: #1d63ed; --primary-hover: #1550c8; --text: #132238; --muted: #566a85; --border: #dce8fa; --input-bg: #f8faff; --ok-bg: #ecfdf5; --ok-text: #065f46; --err-bg: #fef2f2; --err-text: #991b1b; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    header { background: linear-gradient(135deg, #165eea, #359bff); color: #fff; padding: 36px 20px; text-align: center; }
-    header h1 { margin: 0 0 8px; font-size: 26px; }
-    header p { margin: 0; opacity: 0.92; font-size: 14px; }
-    main { max-width: 820px; margin: -18px auto 48px; padding: 0 16px; }
+    header { background: linear-gradient(135deg, #165eea, #359bff); color: #fff; padding: 38px 20px 44px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.3px; }
+    header p { margin: 0; opacity: 0.93; font-size: 14px; }
+    main { max-width: 820px; margin: -22px auto 48px; padding: 0 16px; }
     section { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(22,68,136,0.06); }
     h2 { margin-top: 0; font-size: 19px; color: var(--primary); }
     h3 { font-size: 15px; margin: 16px 0 6px; }
     p, li { font-size: 14px; color: var(--muted); }
     ul { padding-left: 20px; margin: 6px 0; }
+    .fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 600px) { .fb-grid { grid-template-columns: 1fr; } }
+    .fb-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .fb-field label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .fb-field select, .fb-field input, .fb-field textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px;
+      background: var(--input-bg); color: var(--text); font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.15s;
+    }
+    .fb-field select:focus, .fb-field input:focus, .fb-field textarea:focus { border-color: var(--primary); background: #fff; }
+    .fb-field textarea { min-height: 104px; resize: vertical; }
+    .fb-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
+      padding: 12px 18px; border: none; border-radius: 12px; background: var(--primary);
+      color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s, opacity 0.15s;
+    }
+    .fb-btn:hover { background: var(--primary-hover); }
+    .fb-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .fb-status { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 11px; font-size: 13.5px; font-weight: 500; }
+    .fb-status.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #a7f3d0; }
+    .fb-status.err { display: block; background: var(--err-bg); color: var(--err-text); border: 1px solid #fecaca; }
+    .alt-mail { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--muted); }
     footer { text-align: center; font-size: 12.5px; color: var(--muted); padding-bottom: 32px; }
   </style>
 </head>
 <body>
   <header>
     <h1>伯爹助手 · BodieKit</h1>
-    <p>隐私政策 · 使用条款 · 技术支持 | Privacy Policy · Terms of Use · Support</p>
+    <p>在线反馈 · 技术支持 · 隐私政策 · 使用条款 | Online Feedback · Support · Privacy · Terms</p>
   </header>
   <main>
+    <section id="support">
+      <h2>在线反馈与技术支持 · Quick Feedback &amp; Support</h2>
+      <p>无需打开邮箱客户端，直接在下方填写遇到的 Bug、改进建议或内购恢复咨询，一键即可直达开发团队工单池（支持中/英文）：<br />
+      No email app required — submit bug reports, feature requests, or purchase questions directly below:</p>
+
+      <form id="bodie-feedback-form">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <div class="fb-grid">
+          <div class="fb-field">
+            <label for="fb-type">反馈类型 / Category</label>
+            <select id="fb-type" name="category" required>
+              <option value="Bug Report (问题与Bug报错)">🐛 问题与 Bug 报错 (Bug Report)</option>
+              <option value="Feature Suggestion (功能与体验建议)">💡 功能与体验建议 (Feature Idea)</option>
+              <option value="Purchase & Restore (内购与恢复购买)">💳 内购与恢复购买 (Pro Purchase)</option>
+            </select>
+          </div>
+          <div class="fb-field">
+            <label for="fb-module">涉及功能模块 / Feature Area</label>
+            <select id="fb-module" name="module">
+              <option value="PDF Studio / Sign / Cross-Seal / Diff">PDF 签章 / 骑缝章 / 合同防偷改 / 转Word</option>
+              <option value="Excel Studio / Table OCR / Pay Slips">Excel 随身魔方 / 拍照识表 / 拆工资条</option>
+              <option value="Document Scanner / AI ID Photo / Invoice">文档扫描 / AI 证件照 / 发票合拼</option>
+              <option value="Voice to Text / Live Forex / Quick Vault">录音转文字 / 实时汇率 / 加密备忘夹</option>
+              <option value="Themes / Widgets / iCloud / Other">6 套主题皮肤 / 小组件 / iCloud / 其他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fb-field">
+          <label for="fb-detail">详细描述 / Details *</label>
+          <textarea id="fb-detail" name="message" required placeholder="请描述您遇到的问题操作步骤，或希望优化的细节（Please describe the issue or your suggestion）..."></textarea>
+        </div>
+
+        <div class="fb-grid">
+          <div class="fb-field">
+            <label for="fb-contact">您的回复邮箱（选填 / Optional Email for Reply）</label>
+            <input id="fb-contact" name="reply_email" type="email" placeholder="选填，方便修好后通知您 (optional)" />
+          </div>
+          <div class="fb-field">
+            <label for="fb-device">设备与版本（选填 / Optional Device &amp; Version）</label>
+            <input id="fb-device" name="device_version" type="text" placeholder="例如 iPhone 16 Pro / iOS 18 / v1.1.0" />
+          </div>
+        </div>
+
+        <button type="submit" id="fb-submit-btn" class="fb-btn">一键提交反馈 · Send Feedback</button>
+        <div id="fb-status-box" class="fb-status"></div>
+      </form>
+
+      <div class="alt-mail">
+        备用直发邮箱（Direct Email Support）：
+        <a href="mailto:oklang6699@gmail.com?subject=BodieKit%20Feedback">oklang6699@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:139766885@qq.com?subject=BodieKit%20Feedback">139766885@qq.com</a>
+      </div>
+    </section>
+
     <section id="privacy-zh">
       <h2>隐私政策（中文）</h2>
       <h3>1. 核心文档本地离线处理与零上传原则</h3>
-      <p>伯爹助手（BodieKit）的文档扫描、AI 证件照抠图、PDF 合并拆分/手写签名/加密、电子发票合拼、图片压缩打码、表格识别（转 Excel）及签名红章抠图均 100% 在您的 iPhone / iPad 本地芯片完成，不设任何开发者服务器，绝不上传您的扫描件、照片、合同或个人文件。</p>
+      <p>伯爹助手（BodieKit）的文档扫描、AI 证件照抠图、PDF 合并拆分/手写签名/骑缝章/合同防改比对/转 Word、电子发票合拼、图片压缩打码、Excel 表格识别与工资条拆分及签名红章抠图均 100% 在您的 iPhone / iPad 本地芯片完成，不设任何文档存储服务器，绝不上传您的扫描件、照片、合同或个人文件。</p>
       <h3>2. 按需联网功能说明</h3>
       <ul>
         <li><strong>全球实时汇率：</strong>仅匿名获取公开外汇基准参考汇率（open.er-api.com 与欧洲央行 Frankfurter 公开接口），不上传任何设备标识或个人数据。</li>
@@ -45,14 +122,14 @@
       <ul>
         <li><strong>合法合规使用：</strong>您对自行扫描、签署、提取印章或打印的文件合法性负责，不得用于伪造公文印章或任何违法用途。</li>
         <li><strong>Pro 永久版一次买断（单 Apple ID 授权）：</strong><code>com.bodie.kit.pro</code> 为非消耗型一次性买断内购（非自动续费订阅），权益严格绑定购买者本人单个个人 Apple ID（不支持家庭组多人共享）。登录同一 Apple ID 的本人设备可随时免费「恢复购买」。</li>
-        <li><strong>免责声明与备份：</strong>实时汇率、计算器及 OCR 结果仅供参考；本地文件不经开发者服务器，更换设备前请妥善导出备份或开启 iCloud 加密同步。</li>
+        <li><strong>免责声明与备份：</strong>实时汇率、计算器、合同比对及 OCR 结果仅供参考，重要合同签署前请人工终审；更换设备前请妥善导出备份或开启 iCloud 加密同步。</li>
       </ul>
     </section>
 
     <section id="privacy-en">
       <h2>Privacy Policy &amp; Terms of Use (English)</h2>
       <h3>1. On-Device Processing &amp; Zero Document Uploads</h3>
-      <p>BodieKit performs Document Scanning, AI ID Photo Cutout, PDF Merge/Split/Sign/Encrypt, Invoice Grids, Image Compression/Redaction, Table-to-Excel OCR, and Signature/Seal Extraction 100% locally on your iOS device. We operate zero backend servers and never upload your documents, photos, or personal files.</p>
+      <p>BodieKit performs Document Scanning, AI ID Photo Cutout, PDF Sign/Cross-Seal/Contract Diff/PDF-to-Word, Invoice Grids, Image Compression/Redaction, Pocket Excel OCR/Pay Slips, and Signature/Seal Extraction 100% locally on your iOS device. We never upload your documents, contracts, photos, or personal files.</p>
       <h3>2. Optional Network Features</h3>
       <ul>
         <li><strong>Live Currency Rates:</strong> Requests anonymous public reference exchange rates (open.er-api.com &amp; ECB Frankfurter) without personal or device identifiers.</li>
@@ -62,14 +139,72 @@
       <h3>3. Lifetime Pro Terms (Single Personal Apple ID)</h3>
       <p>BodieKit Lifetime Pro (<code>com.bodie.kit.pro</code>) is a one-time non-consumable purchase (not a subscription), bound strictly to a single personal Apple ID (Family Sharing not enabled). Restore anytime on devices signed into the same Apple ID via <em>Restore Purchases</em>.</p>
     </section>
-
-    <section id="support">
-      <h2>技术支持与联系我们 · Technical Support</h2>
-      <p>如在使用过程中遇到任何问题、内购恢复疑问或功能建议，请随时发送邮件联系我们：<br />
-      For any support inquiries, purchase restoration help, or feedback, please contact:<br />
-      <strong>Email:</strong> <a href="mailto:139766885@qq.com">139766885@qq.com</a></p>
-    </section>
   </main>
-  <footer>Effective Date: 2026-12-19 · © 2026 BodieKit</footer>
+  <footer>Effective Date: 2026-12-21 · © 2026 BodieKit</footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('bodie-feedback-form');
+      var btn = document.getElementById('fb-submit-btn');
+      var box = document.getElementById('fb-status-box');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var honey = form.querySelector('input[name="_honey"]');
+        if (honey && honey.value) return;
+
+        var cat = document.getElementById('fb-type').value;
+        var mod = document.getElementById('fb-module').value;
+        var msg = document.getElementById('fb-detail').value.trim();
+        var email = document.getElementById('fb-contact').value.trim();
+        var dev = document.getElementById('fb-device').value.trim();
+        if (!msg) return;
+
+        btn.disabled = true;
+        btn.textContent = '正在提交... / Sending...';
+        box.className = 'fb-status';
+        box.style.display = 'none';
+
+        var payload = {
+          _subject: '[BodieKit Feedback] ' + cat + ' | ' + mod,
+          _template: 'table',
+          _captcha: 'false',
+          Category: cat,
+          Module: mod,
+          Message: msg,
+          Reply_Email: email || '(not provided)',
+          Device_Info: dev || '(not provided)',
+          Browser_Locale_UA: (navigator.language || '') + ' | ' + (navigator.userAgent || '')
+        };
+        if (email) { payload._replyto = email; }
+
+        fetch('https://formsubmit.co/ajax/oklang6699@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          btn.disabled = false;
+          btn.textContent = '一键提交反馈 · Send Feedback';
+          if (data && (data.success === 'true' || data.success === true)) {
+            box.className = 'fb-status ok';
+            box.textContent = '✅ 提交成功！感谢您的反馈，我们会尽快核查处理。 / Thank you! Your feedback has been received.';
+            form.reset();
+          } else {
+            throw new Error((data && data.message) || 'Submit error');
+          }
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = '一键提交反馈 · Send Feedback';
+          box.className = 'fb-status err';
+          var mailBody = encodeURIComponent('[' + cat + ' - ' + mod + ']\n' + msg + '\nDevice: ' + dev);
+          box.innerHTML = '网络直连波动，已为您准备好一键邮件直发：<a href="mailto:oklang6699@gmail.com?subject=' + encodeURIComponent('[BodieKit Feedback] ' + cat) + '&body=' + mailBody + '">点击此处直接发送</a>';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
