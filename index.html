@@ -437,15 +437,16 @@
     <section id="privacy-zh">
       <h2>隐私政策（中文）</h2>
       <h3>1. 核心文档本地离线处理与零上传原则</h3>
-      <p>伯爹助手（BodieKit）的文档扫描、智能证件照抠图、PDF 合并拆分/手写签名/骑缝章/合同防改比对/转 Word、电子发票合拼、图片压缩打码、Excel 表格识别与工资条拆分及签名红章抠图均 100% 在您的 iPhone / iPad 本地芯片完成，不设任何文档存储服务器，绝不上传您的扫描件、照片、合同或个人文件。</p>
-      <h3>2. 按需联网功能说明</h3>
+      <p>伯爹助手（BodieKit）的文档扫描、智能证件照与通用主体抠图、PDF 合并拆分/加页码/照片转 PDF/手写签名/骑缝章/合同防改比对/转 Word、电子发票合拼、图片压缩打码、Excel 表格识别与工资条拆分、签名红章抠图及随身管家本地加密备份（PBKDF2 600,000 次迭代 + AES-256-GCM）均 100% 在您的 iPhone / iPad 本地芯片完成，不设任何文档存储服务器，绝不上传您的扫描件、照片、合同或个人文件。</p>
+      <h3>2. 按需联网与用户主动反馈说明</h3>
       <ul>
         <li><strong>全球实时汇率：</strong>仅匿名获取公开外汇基准参考汇率（open.er-api.com 与欧洲央行 Frankfurter 公开接口），不上传任何设备标识或个人数据。</li>
-        <li><strong>语音转分段文字稿：</strong>调用苹果官方 Speech 框架（SFSpeechRecognizer），遵循 Apple 语音隐私规范。</li>
-        <li><strong>iCloud 端到端加密同步（可选）：</strong>仅在您主动开启时，使用设备端 AES-256-GCM 密钥加密「随手备忘夹」「倒数提醒」「AA 账本」后存入您本人的 Apple iCloud 私有容器，开发者无法读取或解密。</li>
+        <li><strong>语音转分段文字稿与 SRT 字幕：</strong>调用苹果官方 Speech 框架（SFSpeechRecognizer），优先启用本地离线识别（支持设备端识别时无需联网），遵循 Apple 语音隐私规范。</li>
+        <li><strong>iCloud 端到端加密同步（Pro 可选）：</strong>仅在您主动开启时，使用设备端钥匙串 AES-256-GCM 主密钥加密「随手备忘夹」「倒数提醒」「AA 账本」后存入您本人的 Apple iCloud 私有容器，开发者无法读取或解密。</li>
+        <li><strong>在线问题反馈（仅用户主动提交）：</strong>仅当您在应用内「问题反馈与功能建议」或本页支持表单主动点击发送时，您填写的反馈内容、选填联系邮箱及基础运行环境（应用版本、iOS 系统版本、设备类别与语言区域，不含 IDFA/UDID 等唯一标识符）将通过 HTTPS（FormSubmit 服务）发送至官方客服邮箱（<code>oklang6699@gmail.com</code>），仅用于问题排查与客户支持。</li>
       </ul>
-      <h3>3. 零广告与零追踪</h3>
-      <p>本应用不含任何第三方广告 SDK、统计埋点或跨应用追踪代码。卸载应用或手动删除即可清除全部本地数据。</p>
+      <h3>3. 零广告、零静默遥测与零追踪</h3>
+      <p>本应用不含任何第三方广告 SDK、静默后台统计埋点、购买通知钩子或跨应用追踪代码。卸载应用或手动删除即可清除全部本地数据。</p>
     </section>
 
     <section id="terms-zh">
@@ -460,19 +461,20 @@
     <section id="privacy-en">
       <h2>Privacy Policy &amp; Terms of Use (English)</h2>
       <h3>1. On-Device Processing &amp; Zero Document Uploads</h3>
-      <p>BodieKit performs Document Scanning, Portrait ID Photo Cutout, PDF Sign/Cross-Seal/Contract Diff/PDF-to-Word, Invoice Grids, Image Compression/Redaction, Pocket Excel OCR/Pay Slips, and Signature/Seal Extraction 100% locally on your iOS device. We never upload your documents, contracts, photos, or personal files.</p>
-      <h3>2. Optional Network Features</h3>
+      <p>BodieKit performs Document Scanning, Portrait ID Photo &amp; Universal Subject Cutout, PDF Sign/Cross-Seal/Page Numbers/Photos-to-PDF/Contract Diff/PDF-to-Word, Invoice Grids, Image Compression/Redaction, Pocket Excel OCR/Pay Slips, Signature/Seal Extraction, and Local Encrypted Butler Backups (600,000-iteration PBKDF2 + AES-256-GCM) 100% locally on your iOS device. We never upload your documents, contracts, photos, or personal files.</p>
+      <h3>2. Optional Network &amp; User-Initiated Features</h3>
       <ul>
         <li><strong>Live Currency Rates:</strong> Requests anonymous public reference exchange rates (open.er-api.com &amp; ECB Frankfurter) without personal or device identifiers.</li>
-        <li><strong>Voice-to-Text:</strong> Uses Apple's official Speech framework (<code>SFSpeechRecognizer</code>) under Apple's privacy standards.</li>
-        <li><strong>Optional Private iCloud Sync:</strong> When enabled by you, Butler records are encrypted on-device using AES-256-GCM and stored in your personal Apple iCloud private container.</li>
+        <li><strong>Voice-to-Text &amp; SRT Subtitles:</strong> Uses Apple's official Speech framework (<code>SFSpeechRecognizer</code>), prioritizing on-device offline recognition where supported, under Apple's privacy standards.</li>
+        <li><strong>Optional Private iCloud Sync (Pro):</strong> When enabled by you, Butler records are encrypted on-device using AES-256-GCM and stored in your personal Apple iCloud private container.</li>
+        <li><strong>User-Initiated Feedback (Optional):</strong> Only when you explicitly submit the in-app feedback form or web support form, your feedback message, optional reply email, and basic diagnostic context (app version, iOS version, device category, and locale — no device identifiers) are sent over HTTPS via FormSubmit to our support inbox (<code>oklang6699@gmail.com</code>) solely for customer support and bug resolution. We run zero background telemetry, silent webhooks, or cross-app tracking.</li>
       </ul>
       <h3>3. Lifetime Pro Terms (Single Personal Apple ID)</h3>
       <p>BodieKit Lifetime Pro (<code>com.bodie.kit.pro</code>) is a one-time non-consumable purchase (not a subscription), bound strictly to a single personal Apple ID (Family Sharing not enabled). Restore anytime on devices signed into the same Apple ID via <em>Restore Purchases</em>.</p>
     </section>
   </main>
 
-  <footer>Effective Date: 2026-12-21 · © 2026 Junyi Cai · BodieKit</footer>
+  <footer>Effective Date: 2026-12-22 · © 2026 Junyi Cai · BodieKit</footer>
 
   <script>
     (function () {
@@ -525,7 +527,7 @@
           Message: msg,
           Reply_Email: email || '(not provided)',
           Device_Info: dev || '(not provided)',
-          Browser_Locale_UA: (navigator.language || '') + ' | ' + (navigator.userAgent || '')
+          Browser_Locale: (navigator.language || '')
         };
         if (email) { payload._replyto = email; }
 
