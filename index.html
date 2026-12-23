@@ -498,8 +498,12 @@
         var navLang = (navigator.language || '').toLowerCase();
         if (h === '#privacy-en' || h === '#terms-en') {
           setLang('en');
+          var el = document.querySelector(h);
+          if (el) requestAnimationFrame(function () { el.scrollIntoView(); });
         } else if (h === '#privacy-zh' || h === '#terms-zh') {
           setLang('zh');
+          var elZh = document.querySelector(h);
+          if (elZh) requestAnimationFrame(function () { elZh.scrollIntoView(); });
         } else if (isInitial) {
           setLang((navLang && navLang.indexOf('zh') !== 0) ? 'en' : 'zh');
         }
